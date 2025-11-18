@@ -1,0 +1,152 @@
+/* 🌟 Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌈 Background & Font */
+body {
+    font-family: "Poppins", sans-serif;
+    background: url('public/a stylish background.png');
+    background-size: cover;
+    color: white;
+}
+
+/* 🧭 Navbar Container */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px; 
+    /* background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px); */
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.1); */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* 🪄 Logo */
+.logo-img {
+    width: 120px;
+    transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+    transform: scale(1.1);
+}
+
+/* 🔗 Links */
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    align-items: center;
+    transition: transform 0.3s ease;
+    
+    
+}
+.nav-links:hover {
+    transform: scale(1.05);
+}
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+    
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background:  #ff0000;
+    transition: 0.3s ease;
+    
+    
+}
+
+.nav-links a:hover {
+    transform: scale(1.05);
+    color:#ffffff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* 🔘 Button */
+.login-btn {
+    background: #4caf50;
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #43a047;
+    transform: scale(1.05);
+}
+
+/* 🍔 Hamburger Menu */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: 0.3s ease;
+}
+
+/* 🌀 Toggle Animation */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-8px);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        right: 0;
+        flex-direction: column;
+        width: 200px;
+        background: rgba(0, 0, 0, 0.9);
+        border-radius: 0 0 0 10px;
+        display: none;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+}
